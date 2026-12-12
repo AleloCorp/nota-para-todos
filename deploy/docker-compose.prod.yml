@@ -1,0 +1,29 @@
+# Produção em VPS (ex.: Hostinger KVM): app + PostgreSQL + Caddy (HTTPS automático)
+# Uso: DOMINIO=nota.seudominio.com.br docker compose -f deploy/docker-compose.prod.yml up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: npt
+      POSTGRES_PASSWORD: ${DB_SENHA:?defina DB_SENHA no .env}
+      POSTGRES_DB: npt
+    volumes: [dbdata:/var/lib/postgresql/data]
+  app:
+    build: ..
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgres://npt:${DB_SENHA}@db:5432/npt
+      NODE_ENV: production
+    depends_on: [db]
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMINIO:?defina DOMINIO no .env} --to app:3000
+    volumes: [caddydata:/data]
+    depends_on: [app]
+volumes:
+  dbdata:
+  caddydata:

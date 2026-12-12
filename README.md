@@ -21,6 +21,8 @@ npm start                 # aplica as migrações e sobe em http://localhost:300
 
 Com Docker: `cp .env.example .env && docker compose up -d`.
 
+Publicar na Hostinger (VPS): veja [deploy/HOSTINGER.md](deploy/HOSTINGER.md).
+
 Testes: `TEST_DATABASE_URL=postgres://... npm test` (o banco de teste é apagado a cada execução).
 
 ## Emissão de NFS-e: o que falta validar
