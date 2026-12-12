@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nota para Todos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="auth" class="auth hide">
+  <h1 style="display:flex;gap:10px;align-items:center"><span class="logo">N</span> Nota para Todos</h1>
+  <p class="sub">NFS-e, PIX e impostos para autônomos (CNPJ técnico), empresas e escritórios de contabilidade.</p>
+  <form id="fLogin" class="card">
+    <h2>Entrar</h2>
+    <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+    <label>Senha<input name="senha" type="password" required autocomplete="current-password"></label>
+    <div class="err" id="eLogin"></div>
+    <button class="btn pri">Entrar</button>
+    <button type="button" class="btn" id="toReg">Criar conta</button>
+  </form>
+  <form id="fReg" class="card hide">
+    <h2>Criar conta</h2>
+    <label>Tipo de conta<select name="tipo"><option value="autonomo">Autônomo / profissional liberal</option><option value="empresa">Empresa</option><option value="escritorio">Escritório de contabilidade</option></select></label>
+    <label>Nome da conta (seu nome, empresa ou escritório)<input name="orgNome" required></label>
+    <label>Seu nome<input name="nome" required></label>
+    <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+    <label>Senha (mínimo 8)<input name="senha" type="password" minlength="8" required autocomplete="new-password"></label>
+    <div class="err" id="eReg"></div>
+    <button class="btn pri">Criar conta</button>
+    <button type="button" class="btn" id="toLogin">Já tenho conta</button>
+  </form>
+</div>
+
+<div id="appUI" class="hide">
+<header>
+  <h1><span class="logo">N</span> Nota para Todos</h1>
+  <nav id="nav"></nav>
+  <div class="user"><span id="uNome"></span><button class="btn" id="bSair">Sair</button></div>
+</header>
+<main>
+  <div class="row" style="margin-bottom:16px" id="filtros">
+    <label>Empresa<select id="fEmp"></select></label>
+    <label>Mês<input id="fMes" type="month"></label>
+  </div>
+  <div id="view"></div>
+</main>
+</div>
+<dialog id="dlg"><div id="dlgBody"></div><div class="row" style="justify-content:end;margin-top:14px"><button class="btn" id="dlgClose">Fechar</button></div></dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: npt
+      POSTGRES_PASSWORD: npt
+      POSTGRES_DB: npt
+    volumes: [dbdata:/var/lib/postgresql/data]
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://npt:npt@db:5432/npt
+    ports: ["3000:3000"]
+    depends_on: [db]
+volumes:
+  dbdata:
